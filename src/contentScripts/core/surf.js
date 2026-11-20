@@ -32,6 +32,12 @@
 		return false;
 	}
 
+	let config = {};
+	if(typeof surfConfig !== 'undefined'){
+		config = surfConfig;
+		delete surfConfig; // remove global config var
+	}
+
 	let SURF = (function(){
 		return {
 			isSetup: isSetup,
@@ -42,15 +48,15 @@
 			registerPatch: registerPatch,
 			patchedStrs: {}, // Maps overridden APIs to their real `toString` representations
 			shouldCapture: shouldCapture,
+			config: config,
 			log : (msg) => { SURF.oRefs["console.log"](`[SurfJS] ${msg}`); },
 			warn : (msg) => { SURF.oRefs["console.warn"](`[SurfJS] ${msg}`); },
 			error : (msg) => { SURF.oRefs["console.error"](`[SurfJS] ${msg}`);},
 		};
 	})();
 
-	/** Globally exposed SurfJS interface to be used by the surrogate APIs. Secretly named after `sAPI` to prevent tampering from evasive scripts
-	 * Although the property is set as non-enumerable, certain APIs still return it, e.g., `Object.getOwnPropertyNames` and `Reflect.ownKeys`.
-	 * These are handled below.
+	/** Globally exposed SurfJS interface to be used by the surrogate APIs. Named after the `sAPI` secret to prevent tampering from evasive scripts.
+	 * Although the property is set as non-enumerable, certain APIs still return it, i.e., `Object.getOwnPropertyNames` and `Reflect.ownKeys`; these are handled below.
 	**/
 	Object.defineProperty(window, `s${sAPI}`, {
 		value: SURF,
@@ -82,7 +88,7 @@
 	}
 	SURF.registerPatch(Reflect.ownKeys, _reflect_ownKeys)
 	
-	// Prevent evasive scripts probing for SurfJS' presence to call `toString` on our surrogate APIs and observe our overrides
+	// Prevent scripts from probing for SurfJS' presence by calling `toString` on our surrogate APIs and detect our overrides
 	let _Function_toString = Function.prototype.toString;
 	let _Function_constructor_toString = Function.prototype.constructor.toString();
 	SURF.registerOriginal("Function.toString", _Function_toString)
