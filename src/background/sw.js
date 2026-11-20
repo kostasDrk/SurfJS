@@ -70,7 +70,8 @@ let setContentScripts = async function(){
 	await setContentScriptsFunc([{ // In-page initialization + surrogate APIs in MAIN world
 		"id" : "main",
 		"js" : ["contentScripts/core/surf.js", "contentScripts/core/API_refs.js",
-			"contentScripts/APIs/cookies.js", "contentScripts/APIs/storage.js", "contentScripts/APIs/requests.js"],
+			"contentScripts/APIs/cookies.js", "contentScripts/APIs/storage.js", "contentScripts/APIs/requests.js",
+			"contentScripts/APIs/staticFingerprinting.js", "contentScripts/APIs/fontFingerprinting.js", "contentScripts/APIs/graphicsFingerprinting.js"],
 		"matches" : ["<all_urls>"],
 		"excludeMatches" : excludePatterns,
 		"runAt" : "document_start",
