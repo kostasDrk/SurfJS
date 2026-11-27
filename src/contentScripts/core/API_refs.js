@@ -26,6 +26,11 @@
 	SURF.registerOriginal("Set.add", Object.getOwnPropertyDescriptor(Set.prototype, 'add').value);
 	SURF.registerOriginal("Set.size", Object.getOwnPropertyDescriptor(Set.prototype, 'size').get);
 
+	SURF.registerOriginal("Map", Map);
+
+	SURF.registerOriginal("Iterator", Iterator);
+	SURF.registerOriginal("Iterator.from", Iterator.from);
+
 	SURF.registerOriginal("RegExp", RegExp.prototype.constructor);
 	SURF.registerOriginal("RegExp.test", RegExp.prototype.test);
 
